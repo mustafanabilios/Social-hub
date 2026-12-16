@@ -1,0 +1,27 @@
+name = "social-hub"
+main = "src/index.ts"
+compatibility_date = "2025-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+run_worker_first = ["/api/*", "/oauth/*", "/mcp/*", "/m/*"]
+
+[triggers]
+crons = ["* * * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "social-hub"
+database_id = "__D1_ID__"
+
+# STORAGE-BEGIN (rewritten by scripts/deploy.mjs: R2 if enabled on the account, otherwise free KV)
+[[kv_namespaces]]
+binding = "MEDIA_KV"
+id = "__KV_ID__"
+# STORAGE-END
+
+[observability]
+enabled = true

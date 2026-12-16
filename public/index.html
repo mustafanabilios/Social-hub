@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Social Hub">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<title>Social Hub</title>
+<style>
+:root{
+  --bg:#f2f2f7;--card:#ffffffcc;--card-solid:#fff;--text:#1c1c1e;--muted:#8e8e93;--sep:#3c3c4314;
+  --accent:#0A84FF;--green:#30D158;--orange:#FF9F0A;--red:#FF453A;--purple:#BF5AF2;
+  --radius:22px;--shadow:0 8px 30px #0000000d,0 1px 2px #0000000a;--blur:saturate(180%) blur(24px);
+  --safe-b:env(safe-area-inset-bottom);--safe-t:env(safe-area-inset-top);
+}
+@media (prefers-color-scheme:dark){:root{--bg:#000;--card:#1c1c1ecc;--card-solid:#1c1c1e;--text:#f2f2f7;--muted:#8e8e93;--sep:#ffffff14;--shadow:0 8px 30px #00000066}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","SF Arabic","Segoe UI",Tahoma,sans-serif}
+body{min-height:100vh;padding-bottom:calc(30px + var(--safe-b))}
+body:before{content:"";position:fixed;inset:-30% -30% auto auto;width:80vw;height:80vw;background:radial-gradient(circle,#0A84FF22,transparent 60%);z-index:-1;pointer-events:none}
+body:after{content:"";position:fixed;inset:auto auto -30% -30%;width:80vw;height:80vw;background:radial-gradient(circle,#BF5AF21c,transparent 60%);z-index:-1;pointer-events:none}
+a{color:var(--accent);text-decoration:none}
+button,input,textarea,select{font:inherit;color:inherit}
+.wrap{max-width:720px;margin:0 auto;padding:calc(12px + var(--safe-t)) 16px 0}
+header.top{display:flex;align-items:center;gap:10px;padding:6px 2px 14px}
+header.top h1{font-size:30px;font-weight:800;letter-spacing:-.5px;margin:0;flex:1}
+header.top h2{font-size:22px;font-weight:700;margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.icon-btn{width:40px;height:40px;border-radius:50%;border:0;background:var(--card);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);box-shadow:var(--shadow);display:grid;place-items:center;cursor:pointer;flex:none}
+.icon-btn svg{width:20px;height:20px}
+.card{background:var(--card);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;border:1px solid var(--sep)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.proj{cursor:pointer;position:relative;min-height:150px;display:flex;flex-direction:column;gap:8px;transition:transform .15s}
+.proj:active{transform:scale(.97)}
+.proj .ico{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:20px;overflow:hidden}
+.proj .ico img{width:100%;height:100%;object-fit:cover}
+.proj .name{font-weight:700;font-size:17px}
+.proj .meta{font-size:13px;color:var(--muted);margin-top:auto}
+.badge{position:absolute;top:12px;left:12px;background:var(--red);color:#fff;font-size:12px;font-weight:700;border-radius:10px;padding:1px 7px}
+.add{border:2px dashed var(--sep);background:transparent;box-shadow:none;display:grid;place-items:center;color:var(--accent);font-weight:600;backdrop-filter:none}
+.pl{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:7px;color:#fff;font-size:10px;font-weight:800;flex:none}
+.pl.lg{width:34px;height:34px;border-radius:10px;font-size:13px}
+.pl-instagram{background:linear-gradient(45deg,#F58529,#DD2A7B,#8134AF)}.pl-threads{background:#101010}.pl-x{background:#000}
+.pl-youtube{background:#FF0000}.pl-tiktok{background:#000;box-shadow:inset -2px 0 #25F4EE,inset 2px 0 #FE2C55}.pl-reddit{background:#FF4500}
+@media (prefers-color-scheme:dark){.pl-threads,.pl-x,.pl-tiktok{background:#2c2c2e}}
+.row{display:flex;align-items:center;gap:8px}.row.wrap{flex-wrap:wrap}.grow{flex:1;min-width:0}
+.seg{display:flex;background:#7676801f;border-radius:12px;padding:3px;gap:2px;margin-bottom:14px;overflow-x:auto;scrollbar-width:none}
+.seg button{flex:1;border:0;background:transparent;padding:8px 10px;border-radius:9px;font-size:14px;font-weight:600;white-space:nowrap;cursor:pointer;color:var(--text)}
+.seg button.on{background:var(--card-solid);box-shadow:0 2px 8px #0000001f}
+.tabs{position:sticky;top:0;z-index:5;padding-top:calc(4px + var(--safe-t));margin-top:calc(-4px - var(--safe-t));background:linear-gradient(var(--bg) 75%,transparent)}
+.btn{border:0;border-radius:14px;padding:13px 18px;font-weight:700;cursor:pointer;background:var(--accent);color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn.block{width:100%}.btn.sec{background:#7676801f;color:var(--accent)}.btn.danger{background:#FF453A1f;color:var(--red)}.btn.sm{padding:7px 12px;font-size:14px;border-radius:10px}
+.btn:disabled{opacity:.45}
+input.f,textarea.f,select.f{width:100%;border:1px solid var(--sep);background:var(--card-solid);border-radius:14px;padding:13px 14px;outline:none}
+input.f:focus,textarea.f:focus{border-color:var(--accent)}
+textarea.f{min-height:150px;resize:vertical;line-height:1.55}
+label.l{display:block;font-size:13px;color:var(--muted);margin:14px 4px 6px;font-weight:600}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:6px 10px 6px 12px;border-radius:999px;border:1.5px solid var(--sep);background:var(--card-solid);cursor:pointer;font-size:14px;user-select:none}
+.chip.on{border-color:var(--accent);background:#0A84FF14}
+.chip .ck{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--muted);display:grid;place-items:center}
+.chip.on .ck{background:var(--accent);border-color:var(--accent)}
+.chip.on .ck:after{content:"";width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.counters{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:6px}
+.counters .over{color:var(--red);font-weight:700}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.thumb{width:78px;height:78px;border-radius:14px;overflow:hidden;position:relative;background:#7676801f;flex:none}
+.thumb img,.thumb video{width:100%;height:100%;object-fit:cover}
+.thumb .x{position:absolute;top:4px;left:4px;width:22px;height:22px;border-radius:50%;background:#000a;color:#fff;border:0;font-size:13px;cursor:pointer}
+.thumb .vid{position:absolute;bottom:4px;right:5px;color:#fff;font-size:11px;font-weight:700;text-shadow:0 1px 3px #000}
+.thumb.up{display:grid;place-items:center;border:2px dashed var(--sep);cursor:pointer;color:var(--accent);font-size:28px;background:transparent}
+.prog{height:4px;border-radius:2px;background:#7676801f;overflow:hidden;margin-top:8px}.prog i{display:block;height:100%;background:var(--accent);width:0;transition:width .2s}
+.warn{background:#FF9F0A1f;color:#c77700;border-radius:12px;padding:10px 12px;font-size:14px;margin-top:10px}
+@media (prefers-color-scheme:dark){.warn{color:var(--orange)}}
+.err{background:#FF453A1a;color:var(--red);border-radius:12px;padding:10px 12px;font-size:14px;margin-top:10px}
+.day{font-size:13px;font-weight:700;color:var(--muted);margin:18px 6px 8px}
+.post{margin-bottom:10px}
+.post .time{font-weight:700;font-size:15px}
+.post .txt{margin:6px 0;white-space:pre-wrap;word-break:break-word;font-size:15px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.post .thumbs .thumb{width:56px;height:56px;border-radius:10px}
+.tg{display:inline-flex;align-items:center;gap:5px;font-size:12px;padding:3px 8px 3px 4px;border-radius:999px;background:#7676801a;margin:3px 0 0 4px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--muted)}
+.s-published .dot{background:var(--green)}.s-failed .dot{background:var(--red)}.s-needs_action .dot{background:var(--orange)}.s-processing .dot,.s-pending .dot{background:var(--accent)}
+.status{font-size:12px;font-weight:700;padding:2px 8px;border-radius:8px}
+.st-scheduled{background:#0A84FF1a;color:var(--accent)}.st-published{background:#30D1581f;color:#1f9e44}.st-failed,.st-partial{background:#FF453A1a;color:var(--red)}
+.st-needs_action{background:#FF9F0A1f;color:#c77700}.st-draft{background:#7676801f;color:var(--muted)}.st-publishing{background:#BF5AF21f;color:var(--purple)}
+.list>.item{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--sep)}.list>.item:last-child{border:0}
+.av{width:40px;height:40px;border-radius:50%;object-fit:cover;background:#7676801f;flex:none}
+.sub{font-size:13px;color:var(--muted)}
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px}
+.kpi .v{font-size:28px;font-weight:800;letter-spacing:-.5px}.kpi .k{font-size:13px;color:var(--muted)}
+.up{color:#1f9e44}.down{color:var(--red)}
+.empty{text-align:center;color:var(--muted);padding:40px 20px}
+.empty .big{font-size:44px;margin-bottom:8px}
+.sheet-bg{position:fixed;inset:0;background:#0006;z-index:50;display:flex;align-items:flex-end;justify-content:center;animation:fade .2s}
+.sheet{background:var(--card-solid);width:100%;max-width:560px;border-radius:26px 26px 0 0;padding:10px 18px calc(22px + var(--safe-b));max-height:90vh;overflow:auto;animation:up .28s cubic-bezier(.2,.9,.3,1)}
+.sheet .grab{width:38px;height:5px;border-radius:3px;background:var(--sep);margin:0 auto 12px}
+.sheet h3{margin:4px 0 8px;font-size:20px}
+@keyframes up{from{transform:translateY(100%)}}@keyframes fade{from{opacity:0}}
+#toast{position:fixed;left:50%;bottom:calc(24px + var(--safe-b));transform:translate(-50%,200px);opacity:0;background:#1c1c1ef0;color:#fff;padding:12px 18px;border-radius:16px;font-size:15px;z-index:99;transition:transform .3s cubic-bezier(.2,.9,.3,1),opacity .3s;max-width:90vw;box-shadow:0 10px 30px #0004}
+#toast.show{transform:translate(-50%,0);opacity:1}
+.code{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;background:#7676801a;border-radius:10px;padding:10px;word-break:break-all;direction:ltr;text-align:left}
+.colors{display:flex;gap:10px;flex-wrap:wrap}.colors button{width:34px;height:34px;border-radius:50%;border:3px solid transparent;cursor:pointer}.colors button.on{border-color:var(--text)}
+.spin{width:22px;height:22px;border:3px solid #7676803a;border-top-color:var(--accent);border-radius:50%;animation:sp 0.8s linear infinite;margin:40px auto}
+@keyframes sp{to{transform:rotate(360deg)}}
+.login{min-height:90vh;display:grid;place-items:center}
+.login .card{width:100%;max-width:360px;text-align:center;padding:28px}
+.logo{width:72px;height:72px;margin:0 auto 12px;border-radius:20px;background:linear-gradient(135deg,#0A84FF,#BF5AF2);display:grid;place-items:center;color:#fff;font-size:34px;font-weight:900;box-shadow:0 10px 30px #0A84FF55}
+.mt{margin-top:12px}.mb{margin-bottom:12px}.small{font-size:13px}
+svg.spark{width:100%;height:46px;display:block;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"><div class="spin"></div></div>
+<div id="toast"></div>
+<input type="file" id="filepick" accept="image/jpeg,image/png,image/webp,video/mp4,video/quicktime" multiple hidden>
+<script>
+// ---------------- Core ----------------
+const $ = (s, el = document) => el.querySelector(s);
+const app = $('#app');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const P = {
+  instagram: { n: 'Instagram', s: 'IG', max: 2200 }, threads: { n: 'Threads', s: 'TH', max: 500 }, x: { n: 'X', s: '𝕏', max: 280 },
+  youtube: { n: 'YouTube', s: '▶', max: 5000 }, tiktok: { n: 'TikTok', s: 'TT', max: 2200 }, reddit: { n: 'Reddit', s: 'R', max: 40000 },
+};
+const ORDER = ['instagram', 'tiktok', 'youtube', 'x', 'threads', 'reddit'];
+const COLORS = ['#0A84FF', '#30D158', '#FF9F0A', '#FF453A', '#BF5AF2', '#FF2D55', '#64D2FF', '#5E5CE6', '#AC8E68', '#1c1c1e'];
+const STATUS = { draft: 'مسودة', scheduled: 'مجدول', publishing: 'جارٍ النشر', published: 'منشور', partial: 'منشور جزئياً', failed: 'فشل', needs_action: 'يحتاج خطوة منك' };
+const TSTATUS = { pending: 'بالانتظار', processing: 'قيد المعالجة', published: 'تم', failed: 'فشل', needs_action: 'يحتاجك' };
+const pl = (p, lg) => `<span class="pl pl-${p}${lg ? ' lg' : ''}" title="${P[p]?.n || p}">${P[p]?.s || '?'}</span>`;
+const ICON = {
+  back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>',
+  gear: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
+  dots: '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>',
+  refresh: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>',
+};
+
+let toastT;
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2800); }
+async function api(path, opts = {}) {
+  const o = { ...opts, headers: { ...(opts.body && !(opts.body instanceof Blob) ? { 'content-type': 'application/json' } : {}), ...(opts.headers || {}) } };
+  if (o.body && typeof o.body === 'object' && !(o.body instanceof Blob)) o.body = JSON.stringify(o.body);
+  const r = await fetch('/api' + path, o);
+  const d = await r.json().catch(() => ({}));
+  if (r.status === 401 && path !== '/login') { location.hash = '#/login'; throw new Error(d.error || 'سجّل الدخول'); }
+  if (!r.ok) throw new Error(d.error || 'خطأ ' + r.status);
+  return d;
+}
+const fmtTime = s => new Date(s * 1000).toLocaleTimeString('ar', { hour: 'numeric', minute: '2-digit' });
+const fmtDay = s => {
+  const d = new Date(s * 1000), t = new Date(); t.setHours(0, 0, 0, 0);
+  const diff = Math.round((new Date(d).setHours(0, 0, 0, 0) - t) / 864e5);
+  if (diff === 0) return 'اليوم'; if (diff === 1) return 'بكرة'; if (diff === -1) return 'امبارح';
+  return d.toLocaleDateString('ar', { weekday: 'long', day: 'numeric', month: 'long' });
+};
+const rel = s => { if (!s) return ''; const m = Math.round((s * 1000 - Date.now()) / 6e4); if (m < 60 && m >= 0) return `بعد ${m} دقيقة`; return `${fmtDay(s)} ${fmtTime(s)}`; };
+const nf = n => n == null ? '—' : Number(n).toLocaleString('en', { notation: n > 9999 ? 'compact' : 'standard' });
+function localInput(sec) { const d = new Date(sec * 1000); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 16); }
+
+function sheet(html, onMount) {
+  const bg = document.createElement('div'); bg.className = 'sheet-bg';
+  bg.innerHTML = `<div class="sheet"><div class="grab"></div>${html}</div>`;
+  bg.addEventListener('click', e => { if (e.target === bg) close(); });
+  document.body.appendChild(bg);
+  const close = () => bg.remove();
+  onMount && onMount(bg.firstElementChild, close);
+  return close;
+}
+function confirmSheet(title, msg, okText, danger = true) {
+  return new Promise(res => sheet(`<h3>${esc(title)}</h3><p class="sub">${esc(msg)}</p>
+    <button class="btn block ${danger ? 'danger' : ''} mt" data-ok>${esc(okText)}</button><button class="btn block sec mt" data-no>إلغاء</button>`,
+    (el, close) => { el.querySelector('[data-ok]').onclick = () => { close(); res(true); }; el.querySelector('[data-no]').onclick = () => { close(); res(false); }; }));
+}
+
+// ---------------- Router ----------------
+const state = { projects: [], settings: null };
+async function route() {
+  const h = location.hash.slice(1) || '/';
+  const [path, qs] = h.split('?');
+  const q = new URLSearchParams(qs || '');
+  const parts = path.split('/').filter(Boolean);
+  try {
+    if (parts[0] === 'login') return viewLogin();
+    const s = await api('/session');
+    if (!s.authed) { location.hash = '#/login'; return; }
+    if (parts[0] === 'project') return viewProject(parts[1], parts[2] || 'schedule', q);
+    if (parts[0] === 'settings') return viewSettings();
+    return viewHome();
+  } catch (e) { app.innerHTML = `<div class="empty"><div class="big">⚠️</div>${esc(e.message)}</div>`; }
+}
+addEventListener('hashchange', route);
+const go = h => { if (location.hash === h) route(); else location.hash = h; };
+
+// ---------------- Login ----------------
+function viewLogin() {
+  app.innerHTML = `<div class="login"><form class="card" id="lf"><div class="logo">S</div><h2 style="margin:6px 0 2px">Social Hub</h2>
+    <p class="sub">كل حسابات تطبيقاتك بمكان واحد</p>
+    <input class="f mt" type="password" id="pw" placeholder="كلمة السر" autocomplete="current-password" required>
+    <button class="btn block mt">دخول</button><div id="le"></div></form></div>`;
+  $('#lf').onsubmit = async e => {
+    e.preventDefault();
+    try { await api('/login', { method: 'POST', body: { password: $('#pw').value } }); go('#/'); }
+    catch (err) { $('#le').innerHTML = `<div class="err">${esc(err.message)}</div>`; }
+  };
+}
+
+// ---------------- Home ----------------
+async function viewHome() {
+  app.innerHTML = `<header class="top"><h1>مشاريعي</h1><button class="icon-btn" onclick="go('#/settings')">${ICON.gear}</button></header><div class="spin"></div>`;
+  state.projects = await api('/projects');
+  const cards = state.projects.map(p => `
+    <div class="card proj" onclick="go('#/project/${p.id}')">
+      ${p.attention_count ? `<span class="badge">${p.attention_count}</span>` : ''}
+      <div class="ico" style="background:${esc(p.color)}">${p.icon_url ? `<img src="${esc(p.icon_url)}" alt="">` : esc([...p.name][0] || '?')}</div>
+      <div class="name">${esc(p.name)}</div>
+      <div class="row wrap" style="gap:4px">${ORDER.filter(x => p.platforms.includes(x)).map(x => pl(x)).join('') || '<span class="sub">ما في قنوات بعد</span>'}</div>
+      <div class="meta">${p.next_post_at ? `التالي: ${rel(p.next_post_at)}` : 'لا يوجد مجدول'}${p.scheduled_count ? ` · ${p.scheduled_count} مجدول` : ''}</div>
+    </div>`).join('');
+  app.innerHTML = `<header class="top"><h1>مشاريعي</h1><button class="icon-btn" onclick="go('#/settings')">${ICON.gear}</button></header>
+    <div class="grid">${cards}<button class="card proj add" onclick="projectSheet()"><div><div style="font-size:30px">＋</div>مشروع جديد</div></button></div>
+    ${state.projects.length ? '' : '<div class="empty"><div class="big">🚀</div>ابدأ بمشروع لكل تطبيق، وبعدين اربط قنواته</div>'}`;
+}
+function projectSheet(p) {
+  let color = p?.color || COLORS[state.projects.length % COLORS.length];
+  sheet(`<h3>${p ? 'تعديل المشروع' : 'مشروع جديد'}</h3>
+    <label class="l">الاسم</label><input class="f" id="pn" value="${esc(p?.name || '')}" placeholder="مثلاً: Rafe">
+    <label class="l">رابط App Store (اختياري)</label><input class="f" id="pa" value="${esc(p?.app_store_url || '')}" placeholder="https://apps.apple.com/..." dir="ltr">
+    <label class="l">رابط الأيقونة (اختياري)</label><input class="f" id="pi" value="${esc(p?.icon_url || '')}" placeholder="https://..." dir="ltr">
+    <label class="l">اللون</label><div class="colors" id="pc">${COLORS.map(c => `<button style="background:${c}" data-c="${c}" class="${c === color ? 'on' : ''}"></button>`).join('')}</div>
+    <button class="btn block mt" id="ps">${p ? 'حفظ' : 'إنشاء'}</button>
+    ${p ? '<button class="btn block danger mt" id="pd">حذف المشروع</button>' : ''}`, (el, close) => {
+    el.querySelectorAll('#pc button').forEach(b => b.onclick = () => { color = b.dataset.c; el.querySelectorAll('#pc button').forEach(x => x.classList.toggle('on', x === b)); });
+    el.querySelector('#ps').onclick = async () => {
+      const body = { name: el.querySelector('#pn').value, app_store_url: el.querySelector('#pa').value || null, icon_url: el.querySelector('#pi').value || null, color };
+      try {
+        if (p) { await api('/projects/' + p.id, { method: 'PATCH', body }); close(); route(); }
+        else { const r = await api('/projects', { method: 'POST', body }); close(); go(`#/project/${r.id}/channels`); }
+      } catch (e) { toast(e.message); }
+    };
+    if (p) el.querySelector('#pd').onclick = async () => {
+      if (!(await confirmSheet('حذف المشروع؟', 'رح تنحذف قنواته وبوستاته من Social Hub (مش من المنصات).', 'حذف'))) return;
+      await api('/projects/' + p.id, { method: 'DELETE' }); close(); go('#/');
+    };
+    setTimeout(() => el.querySelector('#pn').focus(), 300);
+  });
+}
+
+// ---------------- Project ----------------
+let cur = null; // { project, channels }
+async function viewProject(id, tab, q) {
+  if (!cur || cur.project.id !== id || q.get('connected')) cur = await api('/projects/' + id);
+  if (q.get('connected')) { toast(`تم ربط ${P[q.get('connected')]?.n || ''} ✓`); history.replaceState(null, '', `#/project/${id}/channels`); tab = 'channels'; }
+  const p = cur.project;
+  const tabs = [['schedule', 'الجدول'], ['compose', 'بوست جديد'], ['channels', 'القنوات'], ['stats', 'الإحصائيات']];
+  app.innerHTML = `<div class="tabs"><header class="top"><button class="icon-btn" onclick="cur=null;go('#/')">${ICON.back}</button>
+      <div class="proj" style="min-height:0;flex-direction:row;align-items:center;cursor:default"><div class="ico" style="background:${esc(p.color)};width:34px;height:34px;border-radius:10px;font-size:15px">${p.icon_url ? `<img src="${esc(p.icon_url)}">` : esc([...p.name][0])}</div></div>
+      <h2>${esc(p.name)}</h2><button class="icon-btn" id="pe">${ICON.dots}</button></header>
+    <div class="seg">${tabs.map(([k, v]) => `<button class="${k === tab ? 'on' : ''}" onclick="go('#/project/${id}/${k}')">${v}</button>`).join('')}</div></div>
+    <div id="tab"><div class="spin"></div></div>`;
+  $('#pe').onclick = () => projectSheet(p);
+  const el = $('#tab');
+  if (tab === 'schedule') return tabSchedule(el, q);
+  if (tab === 'compose') return tabCompose(el, q);
+  if (tab === 'channels') return tabChannels(el);
+  if (tab === 'stats') return tabStats(el);
+}
+
+// ----- Schedule -----
+async function tabSchedule(el, q) {
+  const filter = q.get('f') || 'upcoming';
+  const F = [['upcoming', 'القادمة'], ['published', 'المنشورة'], ['attention', 'تحتاج انتباه'], ['draft', 'مسودات']];
+  const all = await api(`/posts?project=${cur.project.id}&limit=200`);
+  const pick = {
+    upcoming: x => ['scheduled', 'publishing'].includes(x.status), published: x => x.status === 'published',
+    attention: x => ['failed', 'partial', 'needs_action'].includes(x.status), draft: x => x.status === 'draft',
+  }[filter];
+  let posts = all.filter(pick);
+  if (filter === 'upcoming') posts.sort((a, b) => a.scheduled_at - b.scheduled_at);
+  const counts = Object.fromEntries(F.map(([k]) => [k, all.filter({ upcoming: x => ['scheduled', 'publishing'].includes(x.status), published: x => x.status === 'published', attention: x => ['failed', 'partial', 'needs_action'].includes(x.status), draft: x => x.status === 'draft' }[k]).length]));
+  let html = `<div class="seg">${F.map(([k, v]) => `<button class="${k === filter ? 'on' : ''}" onclick="go('#/project/${cur.project.id}/schedule?f=${k}')">${v}${counts[k] ? ` (${counts[k]})` : ''}</button>`).join('')}</div>`;
+  if (!posts.length) {
+    html += `<div class="empty"><div class="big">${filter === 'upcoming' ? '🗓️' : '✨'}</div>${filter === 'upcoming' ? 'ما في بوستات مجدولة' : 'فاضي هون'}<div class="mt"><button class="btn" onclick="go('#/project/${cur.project.id}/compose')">اكتب بوست</button></div></div>`;
+  } else {
+    let lastDay = '';
+    for (const x of posts) {
+      const t = x.scheduled_at || x.created_at, d = x.status === 'draft' ? 'مسودات' : fmtDay(t);
+      if (d !== lastDay) { html += `<div class="day">${d}</div>`; lastDay = d; }
+      html += `<div class="card post">
+        <div class="row"><span class="time">${x.status === 'draft' ? '—' : fmtTime(t)}</span><span class="status st-${x.status}">${STATUS[x.status] || x.status}</span><span class="grow"></span>
+          <button class="btn sec sm" data-act="${x.id}">${ICON.dots.replace('<svg', '<svg width="18" height="18"')}</button></div>
+        ${x.text ? `<div class="txt">${esc(x.text)}</div>` : ''}
+        ${x.media.length ? `<div class="thumbs">${x.media.map(m => `<div class="thumb">${m.type === 'video' ? `<video src="${m.url}#t=0.5" muted playsinline preload="metadata"></video><span class="vid">▶</span>` : `<img src="${m.url}" loading="lazy">`}</div>`).join('')}</div>` : ''}
+        <div style="margin-top:8px">${x.targets.map(t => `<span class="tg s-${t.status}" title="${esc(t.error || '')}">${pl(t.platform)}<span class="dot"></span>${t.url && t.status === 'published' ? `<a href="${esc(t.url)}" target="_blank">${TSTATUS[t.status]}</a>` : TSTATUS[t.status] || t.status}</span>`).join('')}</div>
+        ${x.targets.filter(t => t.status === 'needs_action' || (t.status === 'failed' && t.error) || (t.status === 'published' && t.error)).map(t => `
+          <div class="${t.status === 'failed' ? 'err' : 'warn'}">${pl(t.platform)} ${esc(t.error || '')}
+          ${t.status === 'needs_action' ? `<div class="row mt">${t.url ? `<a class="btn sm" href="${esc(t.url)}" target="_blank">${t.platform === 'reddit' ? 'افتح وانشر' : 'افتح التطبيق'}</a>` : ''}<button class="btn sec sm" data-done="${t.id}">تم النشر ✓</button></div>` : ''}</div>`).join('')}
+      </div>`;
+    }
+  }
+  el.innerHTML = html;
+  el.querySelectorAll('[data-done]').forEach(b => b.onclick = async () => { await api(`/targets/${b.dataset.done}/done`, { method: 'POST' }); toast('تمام ✓'); route(); });
+  el.querySelectorAll('[data-act]').forEach(b => b.onclick = () => postActions(posts.find(x => x.id === b.dataset.act)));
+}
+function postActions(x) {
+  const editable = ['draft', 'scheduled'].includes(x.status);
+  const failed = x.targets.some(t => t.status === 'failed');
+  sheet(`<h3>البوست</h3>
+    ${editable ? '<button class="btn block sec" data-a="edit">تعديل</button>' : ''}
+    ${editable ? '<button class="btn block sec mt" data-a="now">انشر الآن</button>' : ''}
+    ${failed ? '<button class="btn block sec mt" data-a="retry">إعادة المحاولة للقنوات الفاشلة</button>' : ''}
+    <button class="btn block sec mt" data-a="dup">نسخ كبوست جديد</button>
+    <button class="btn block danger mt" data-a="del">حذف</button>`, (el, close) => {
+    el.querySelectorAll('[data-a]').forEach(b => b.onclick = async () => {
+      close();
+      try {
+        const a = b.dataset.a;
+        if (a === 'edit') { sessionStorage.edit = JSON.stringify(x); go(`#/project/${cur.project.id}/compose?edit=${x.id}`); }
+        if (a === 'dup') { sessionStorage.dup = JSON.stringify(x); go(`#/project/${cur.project.id}/compose?dup=1`); }
+        if (a === 'now') { await api('/posts/' + x.id, { method: 'PATCH', body: { draft: false, scheduled_at: 0 } }); toast('جارٍ النشر…'); setTimeout(route, 2500); }
+        if (a === 'retry') { await api(`/posts/${x.id}/retry`, { method: 'POST' }); toast('جارٍ إعادة المحاولة…'); setTimeout(route, 3000); }
+        if (a === 'del') { if (await confirmSheet('حذف البوست؟', x.status === 'published' ? 'رح ينحذف من Social Hub بس، وبيضل منشور على المنصات.' : 'ما رح ينشر.', 'حذف')) { await api('/posts/' + x.id, { method: 'DELETE' }); route(); } }
+      } catch (e) { toast(e.message); }
+    });
+  });
+}
+
+// ----- Compose -----
+function validate(platform, text, media) {
+  const v = media.filter(m => m.type === 'video').length, len = [...text].length;
+  switch (platform) {
+    case 'instagram': if (!media.length) return 'إنستغرام يحتاج صورة أو فيديو'; if (media.some(m => m.type === 'image' && !/\.jpg$/.test(m.key))) return 'إنستغرام يقبل صور JPG فقط'; if (media.length > 10) return 'إنستغرام: حد أقصى 10 ملفات'; break;
+    case 'threads': if (!len && !media.length) return 'ثريدز: البوست فاضي'; break;
+    case 'x': if (v > 1 || (v && media.length > 1)) return 'X: فيديو واحد فقط بدون صور'; if (media.length > 4) return 'X: حد أقصى 4 صور'; if (!len && !media.length) return 'X: البوست فاضي'; break;
+    case 'youtube': if (v !== 1 || media.length !== 1) return 'يوتيوب شورتس يحتاج فيديو واحد بالضبط'; break;
+    case 'tiktok': if (v !== 1 || media.length !== 1) return 'تيك توك يحتاج فيديو واحد بالضبط'; break;
+    case 'reddit': if (!len) return 'ريديت يحتاج نص'; break;
+  }
+  if (len > P[platform].max) return `${P[platform].n}: النص أطول من ${P[platform].max} حرف`;
+  return null;
+}
+async function tabCompose(el, q) {
+  const editing = q.get('edit') ? JSON.parse(sessionStorage.edit || 'null') : null;
+  const dup = q.get('dup') ? JSON.parse(sessionStorage.dup || 'null') : null;
+  const src = editing || dup;
+  const chans = cur.channels;
+  if (!chans.length) { el.innerHTML = `<div class="empty"><div class="big">🔌</div>اربط قناة أولاً<div class="mt"><button class="btn" onclick="go('#/project/${cur.project.id}/channels')">ربط القنوات</button></div></div>`; return; }
+  const st = {
+    text: src?.text || '', media: src ? src.media.map(m => ({ key: m.key, url: m.url, type: m.type })) : [],
+    sel: new Set(src ? src.targets.map(t => t.channel_id) : chans.map(c => c.id)),
+    when: editing?.status === 'draft' ? 'draft' : (editing?.scheduled_at ? 'later' : 'now'),
+    at: editing?.scheduled_at || Math.ceil(Date.now() / 36e5) * 3600 + 3600,
+    yt: src?.options?.youtube_title || '', rd: src?.options?.reddit_title || '',
+  };
+  const sorted = [...chans].sort((a, b) => ORDER.indexOf(a.platform) - ORDER.indexOf(b.platform));
+  el.innerHTML = `<div class="card">
+    ${editing ? '<div class="sub mb">تعديل بوست — القنوات ما بتتغير بالتعديل</div>' : ''}
+    <div class="row wrap" id="cs">${sorted.map(c => `<span class="chip ${st.sel.has(c.id) ? 'on' : ''}" data-c="${c.id}" ${editing ? 'style="pointer-events:none"' : ''}><span class="ck"></span>${pl(c.platform)}${esc(c.username || '')}</span>`).join('')}</div>
+    <label class="l">النص</label><textarea class="f" id="tx" placeholder="شو بدك تنشر؟">${esc(st.text)}</textarea>
+    <div class="counters" id="cn"></div>
+    <div id="extra"></div>
+    <label class="l">الصور والفيديو</label><div class="thumbs" id="th"></div><div class="prog" id="pg" hidden><i></i></div>
+    <div id="wr"></div>
+    <label class="l">متى؟</label>
+    <div class="seg" id="wh">${[['now', 'انشر الآن'], ['later', 'جدولة'], ['draft', 'مسودة']].map(([k, v]) => `<button data-w="${k}" class="${st.when === k ? 'on' : ''}">${v}</button>`).join('')}</div>
+    <input class="f" type="datetime-local" id="at" value="${localInput(st.at)}" ${st.when === 'later' ? '' : 'hidden'}>
+    <button class="btn block mt" id="go">${editing ? 'حفظ' : 'نشر'}</button></div>`;
+  const tx = $('#tx', el);
+  const selPlatforms = () => [...new Set(chans.filter(c => st.sel.has(c.id)).map(c => c.platform))];
+  function refresh() {
+    st.text = tx.value;
+    const ps = selPlatforms(), len = [...st.text].length;
+    $('#cn', el).innerHTML = ps.filter(p => p !== 'reddit').map(p => `<span class="${len > P[p].max ? 'over' : ''}">${P[p].n} ${len}/${P[p].max}</span>`).join('');
+    const ex = $('#extra', el);
+    const want = (ps.includes('youtube') ? 'y' : '') + (ps.includes('reddit') ? 'r' : '');
+    if (ex.dataset.k !== want) {
+      ex.dataset.k = want;
+      ex.innerHTML = (ps.includes('youtube') ? `<label class="l">عنوان فيديو يوتيوب (اختياري — الافتراضي أول سطر)</label><input class="f" id="yt" maxlength="100" value="${esc(st.yt)}">` : '') +
+        (ps.includes('reddit') ? `<label class="l">عنوان ريديت (اختياري)</label><input class="f" id="rd" maxlength="300" value="${esc(st.rd)}">` : '');
+      const y = $('#yt', ex), r = $('#rd', ex);
+      if (y) y.oninput = () => st.yt = y.value; if (r) r.oninput = () => st.rd = r.value;
+    }
+    $('#th', el).innerHTML = st.media.map((m, i) => `<div class="thumb">${m.type === 'video' ? `<video src="${m.url}#t=0.5" muted playsinline preload="metadata"></video><span class="vid">▶ فيديو</span>` : `<img src="${m.url}">`}<button class="x" data-rm="${i}">✕</button></div>`).join('') +
+      `<div class="thumb up" id="add">＋</div><div class="thumb up" id="lib" style="font-size:13px;font-weight:600">المكتبة</div>`;
+    $('#th', el).querySelectorAll('[data-rm]').forEach(b => b.onclick = () => { st.media.splice(+b.dataset.rm, 1); refresh(); });
+    $('#add', el).onclick = () => $('#filepick').click();
+    $('#lib', el).onclick = () => openLibrary(items => { st.media.push(...items); refresh(); });
+    const errs = ps.map(p => validate(p, st.text, st.media)).filter(Boolean);
+    const notes = [];
+    if (ps.includes('tiktok')) { const tk = chans.find(c => c.platform === 'tiktok' && st.sel.has(c.id)); if ((tk?.meta?.mode || 'inbox') === 'inbox') notes.push('تيك توك: الفيديو بيوصلك كمسودة، وبتكمل النشر من التطبيق'); }
+    if (ps.includes('reddit')) notes.push('ريديت: بجهزلك الرابط وبتضغط Post بنفسك');
+    $('#wr', el).innerHTML = errs.map(e => `<div class="err">${esc(e)}</div>`).join('') + notes.map(n => `<div class="warn">${esc(n)}</div>`).join('');
+    $('#go', el).disabled = !!errs.length || !st.sel.size;
+  }
+  tx.oninput = refresh;
+  el.querySelectorAll('#cs .chip').forEach(c => c.onclick = () => { st.sel.has(c.dataset.c) ? st.sel.delete(c.dataset.c) : st.sel.add(c.dataset.c); c.classList.toggle('on'); refresh(); });
+  el.querySelectorAll('#wh button').forEach(b => b.onclick = () => { st.when = b.dataset.w; el.querySelectorAll('#wh button').forEach(x => x.classList.toggle('on', x === b)); $('#at', el).hidden = st.when !== 'later'; $('#go', el).textContent = editing ? 'حفظ' : ({ now: 'نشر', later: 'جدولة', draft: 'حفظ كمسودة' }[st.when]); });
+  $('#filepick').onchange = async e => {
+    const files = [...e.target.files]; e.target.value = '';
+    for (const f of files) {
+      try { st.media.push(await uploadFile(f, $('#pg', el))); refresh(); }
+      catch (err) { toast(err.message); }
+    }
+  };
+  $('#go', el).onclick = async () => {
+    const at = Math.floor(new Date($('#at', el).value).getTime() / 1000);
+    if (st.when === 'later' && at < Date.now() / 1000 + 60) return toast('اختر وقت بالمستقبل');
+    const body = { text: st.text, media: st.media.map(m => m.key), options: { youtube_title: st.yt || undefined, reddit_title: st.rd || undefined }, draft: st.when === 'draft', scheduled_at: st.when === 'later' ? at : 0 };
+    $('#go', el).disabled = true;
+    try {
+      if (editing) await api('/posts/' + editing.id, { method: 'PATCH', body });
+      else await api('/posts', { method: 'POST', body: { ...body, project_id: cur.project.id, channel_ids: [...st.sel] } });
+      sessionStorage.removeItem('edit'); sessionStorage.removeItem('dup');
+      toast(st.when === 'now' ? 'جارٍ النشر… 🚀' : st.when === 'later' ? `تمت الجدولة: ${rel(at)}` : 'انحفظت المسودة');
+      go(`#/project/${cur.project.id}/schedule?f=${st.when === 'draft' ? 'draft' : 'upcoming'}`);
+    } catch (err) { toast(err.message); $('#go', el).disabled = false; }
+  };
+  refresh();
+}
+// Instagram only accepts JPEG, so non-JPEG images are converted in the browser before upload.
+async function toJpeg(f) {
+  if (!f.type.startsWith('image/') || f.type === 'image/jpeg' || f.type === 'image/gif') return f;
+  const bmp = await createImageBitmap(f);
+  const c = document.createElement('canvas'); c.width = bmp.width; c.height = bmp.height;
+  const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(bmp, 0, 0);
+  const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.92));
+  return new File([blob], f.name.replace(/\.\w+$/, '') + '.jpg', { type: 'image/jpeg' });
+}
+async function uploadFile(f, bar) {
+  f = await toJpeg(f).catch(() => f);
+  return new Promise((res, rej) => {
+    const x = new XMLHttpRequest();
+    x.open('POST', '/api/media');
+    x.setRequestHeader('content-type', f.type || 'application/octet-stream');
+    x.setRequestHeader('x-file-type', f.type);
+    x.setRequestHeader('x-file-name', encodeURIComponent(f.name));
+    bar.hidden = false;
+    x.upload.onprogress = e => { if (e.lengthComputable) bar.firstElementChild.style.width = (e.loaded / e.total * 100) + '%'; };
+    x.onload = () => { bar.hidden = true; bar.firstElementChild.style.width = 0; const d = JSON.parse(x.responseText || '{}'); x.status < 300 ? res(d) : rej(new Error(d.error || 'فشل الرفع')); };
+    x.onerror = () => { bar.hidden = true; rej(new Error('فشل الرفع')); };
+    x.send(f);
+  });
+}
+async function openLibrary(onPick) {
+  const items = await api('/media');
+  const picked = new Set();
+  sheet(`<h3>مكتبة الملفات</h3>${items.length ? `<div class="thumbs" id="lb">${items.map(m => `<div class="thumb" data-k="${m.key}" style="cursor:pointer">${m.type === 'video' ? `<video src="${m.url}#t=0.5" muted playsinline preload="metadata"></video><span class="vid">▶</span>` : `<img src="${m.url}" loading="lazy">`}</div>`).join('')}</div>
+    <button class="btn block mt" id="lp">إضافة</button>` : '<div class="empty">المكتبة فاضية</div>'}`, (el, close) => {
+    el.querySelectorAll('[data-k]').forEach(t => t.onclick = () => { const k = t.dataset.k; picked.has(k) ? picked.delete(k) : picked.add(k); t.style.outline = picked.has(k) ? '3px solid var(--accent)' : ''; });
+    const b = el.querySelector('#lp'); if (b) b.onclick = () => { onPick(items.filter(m => picked.has(m.key)).map(m => ({ key: m.key, url: m.url, type: m.type }))); close(); };
+  });
+}
+
+// ----- Channels -----
+async function tabChannels(el) {
+  if (!state.settings) state.settings = await api('/settings');
+  const ready = Object.fromEntries(state.settings.platforms.map(p => [p.id, p.ready]));
+  const chans = [...cur.channels].sort((a, b) => ORDER.indexOf(a.platform) - ORDER.indexOf(b.platform));
+  el.innerHTML = `${chans.length ? `<div class="card list mb">${chans.map(c => `<div class="item">
+      ${c.avatar ? `<img class="av" src="${esc(c.avatar)}" referrerpolicy="no-referrer">` : `<div class="av" style="display:grid;place-items:center">${pl(c.platform)}</div>`}
+      <div class="grow"><div class="row">${pl(c.platform)}<b>${esc(c.username || c.display_name || '')}</b></div>
+        <div class="sub">${c.platform === 'tiktok' ? (c.meta.mode === 'direct' ? 'نشر مباشر' : 'يرسل كمسودة') : c.platform === 'youtube' ? ({ public: 'عام', unlisted: 'غير مدرج', private: 'خاص' }[c.meta.privacy || 'public']) : c.platform === 'reddit' ? 'رابط جاهز للنشر' : 'متصل'}</div></div>
+      <button class="btn sec sm" data-ch="${c.id}">إعدادات</button></div>`).join('')}</div>` : ''}
+    <div class="card"><b>ربط قناة جديدة</b><div class="sub">بتربط حسابك الرسمي وبترجع هون تلقائياً</div>
+      <div class="list mt">${ORDER.filter(x => x !== 'reddit').map(x => `<div class="item">${pl(x, 1)}<div class="grow"><b>${P[x].n}</b>${ready[x] ? '' : '<div class="sub">المفاتيح مش مضافة بعد — شوف الإعدادات</div>'}</div>
+        <a class="btn sm ${ready[x] ? '' : 'sec'}" ${ready[x] ? `href="/oauth/${x}/start?project=${cur.project.id}"` : `href="#/settings"`}>${ready[x] ? 'ربط' : 'إعداد'}</a></div>`).join('')}
+        <div class="item">${pl('reddit', 1)}<div class="grow"><b>Reddit</b><div class="row mt"><input class="f" id="sr" placeholder="اسم الـ subreddit" dir="ltr" style="padding:9px 12px"><button class="btn sm" id="sra">إضافة</button></div></div></div>
+      </div></div>`;
+  $('#sra', el).onclick = async () => {
+    try { await api('/channels/reddit', { method: 'POST', body: { project_id: cur.project.id, subreddit: $('#sr', el).value } }); cur = await api('/projects/' + cur.project.id); toast('انضاف ✓'); tabChannels(el); }
+    catch (e) { toast(e.message); }
+  };
+  el.querySelectorAll('[data-ch]').forEach(b => b.onclick = () => channelSheet(chans.find(c => c.id === b.dataset.ch), el));
+}
+function channelSheet(c, el) {
+  const opts = c.platform === 'tiktok'
+    ? `<label class="l">طريقة النشر</label><select class="f" id="cm"><option value="inbox" ${c.meta.mode !== 'direct' ? 'selected' : ''}>كمسودة (قبل موافقة تيك توك)</option><option value="direct" ${c.meta.mode === 'direct' ? 'selected' : ''}>نشر مباشر (بعد الموافقة)</option></select>`
+    : c.platform === 'youtube'
+      ? `<label class="l">خصوصية الفيديو</label><select class="f" id="cm">${[['public', 'عام'], ['unlisted', 'غير مدرج'], ['private', 'خاص']].map(([k, v]) => `<option value="${k}" ${(c.meta.privacy || 'public') === k ? 'selected' : ''}>${v}</option>`).join('')}</select>` : '';
+  sheet(`<h3>${pl(c.platform)} ${esc(c.username || '')}</h3>${opts}
+    ${opts ? '<button class="btn block mt" id="cs">حفظ</button>' : ''}
+    ${P[c.platform] && c.platform !== 'reddit' ? `<a class="btn block sec mt" href="/oauth/${c.platform}/start?project=${cur.project.id}">إعادة الربط</a>` : ''}
+    <button class="btn block danger mt" id="cd">فصل القناة</button>`, (s, close) => {
+    const save = s.querySelector('#cs');
+    if (save) save.onclick = async () => { const v = s.querySelector('#cm').value; await api('/channels/' + c.id, { method: 'PATCH', body: { meta: c.platform === 'tiktok' ? { mode: v } : { privacy: v } } }); cur = await api('/projects/' + cur.project.id); close(); tabChannels(el); toast('انحفظ ✓'); };
+    s.querySelector('#cd').onclick = async () => {
+      if (!(await confirmSheet('فصل القناة؟', 'البوستات المجدولة لهالقناة رح تنلغى.', 'فصل'))) return;
+      await api('/channels/' + c.id, { method: 'DELETE' }); cur = await api('/projects/' + cur.project.id); close(); tabChannels(el);
+    };
+  });
+}
+
+// ----- Stats -----
+function spark(series) {
+  const pts = series.filter(s => s.v != null);
+  if (pts.length < 2) return '';
+  const vs = pts.map(p => p.v), mn = Math.min(...vs), mx = Math.max(...vs), w = 300, h = 46;
+  const xy = pts.map((p, i) => [w - i / (pts.length - 1) * w, h - 4 - (mx === mn ? .5 : (p.v - mn) / (mx - mn)) * (h - 8)]);
+  const d = xy.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ',' + p[1].toFixed(1)).join('');
+  return `<svg class="spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><path d="${d}L0,${h}L${w},${h}Z" fill="#0A84FF18" transform="scale(1,1)"/><path d="${d}" fill="none" stroke="#0A84FF" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`;
+}
+async function tabStats(el, days = 30, refresh = false) {
+  el.innerHTML = '<div class="spin"></div>';
+  const s = await api(`/projects/${cur.project.id}/stats?days=${days}${refresh ? '&refresh=1' : ''}`);
+  const chg = v => v == null || v === 0 ? '' : `<span class="${v > 0 ? 'up' : 'down'}">${v > 0 ? '▲' : '▼'} ${nf(Math.abs(v))}</span>`;
+  const label = { views: 'مشاهدات', likes: 'إعجابات', posts: 'منشورات' };
+  el.innerHTML = `<div class="row mb"><div class="seg grow" style="margin:0">${[7, 30, 90].map(d => `<button class="${d === days ? 'on' : ''}" data-d="${d}">${d} يوم</button>`).join('')}</div>
+      <button class="icon-btn" id="rf" title="تحديث من المنصات">${ICON.refresh}</button></div>
+    <div class="kpis"><div class="card kpi"><div class="v">${nf(s.total_followers)}</div><div class="k">إجمالي المتابعين</div></div>
+      <div class="card kpi"><div class="v">${nf(s.totals?.published || 0)}</div><div class="k">بوست منشور</div></div>
+      <div class="card kpi"><div class="v">${nf(s.totals?.scheduled || 0)}</div><div class="k">مجدول</div></div>
+      <div class="card kpi"><div class="v" style="${s.totals?.failed ? 'color:var(--red)' : ''}">${nf(s.totals?.failed || 0)}</div><div class="k">فشل</div></div></div>
+    ${s.channels.map(c => `<div class="card mb"><div class="row">${pl(c.platform, 1)}<div class="grow"><b>${esc(c.username || '')}</b><div class="sub">${c.posts_published} منشور خلال ${days} يوم</div></div>
+        ${c.platform === 'reddit' ? '' : `<div style="text-align:left"><div style="font-size:22px;font-weight:800">${nf(c.followers)}</div><div class="sub">${chg(c.followers_change) || 'متابع'}</div></div>`}</div>
+      ${Object.keys(c.latest || {}).length ? `<div class="row wrap mt small sub">${Object.entries(c.latest).map(([k, v]) => `<span>${label[k] || k}: <b style="color:var(--text)">${nf(v)}</b></span>`).join(' · ')}</div>` : ''}
+      ${spark(c.series)}</div>`).join('') || '<div class="empty">اربط قنوات عشان تظهر الإحصائيات</div>'}
+    <p class="sub small" style="text-align:center">الأرقام بتتحدث تلقائياً كل يوم الساعة 5 الصبح</p>`;
+  el.querySelectorAll('[data-d]').forEach(b => b.onclick = () => tabStats(el, +b.dataset.d));
+  $('#rf', el).onclick = () => tabStats(el, days, true);
+}
+
+// ---------------- Settings ----------------
+async function viewSettings() {
+  app.innerHTML = '<div class="spin"></div>';
+  const s = state.settings = await api('/settings');
+  app.innerHTML = `<header class="top"><button class="icon-btn" onclick="go('#/')">${ICON.back}</button><h2>الإعدادات</h2></header>
+    <div class="card mb"><b>ربط Claude</b><div class="sub">الصق هذا الرابط في Claude ← Settings ← Connectors ← Add custom connector</div>
+      <div class="code mt" id="mu">${esc(s.mcp_url)}</div>
+      <div class="row mt"><button class="btn sm" id="mc">نسخ الرابط</button><button class="btn sec sm" id="mr">تغيير الرابط</button></div>
+      <div class="sub small mt">الرابط سري — أي حد معه بيقدر يجدول على حساباتك.</div></div>
+    <div class="card mb"><b>المنصات</b><div class="sub">لكل منصة: أضف مفاتيحها كـ Secrets في GitHub، واستخدم رابط الـ Redirect هذا</div>
+      <div class="list mt">${s.platforms.map(p => `<div class="item" style="align-items:flex-start">${pl(p.id, 1)}<div class="grow"><div class="row"><b>${p.name}</b><span class="status ${p.ready ? 'st-published' : 'st-draft'}">${p.ready ? 'جاهز' : 'ناقص مفاتيح'}</span></div>
+        ${p.secrets.length ? `<div class="sub small mt">${p.secrets.map(x => `<code>${x}</code>`).join(' · ')}</div>` : '<div class="sub small">ما بيحتاج مفاتيح</div>'}
+        ${p.redirect_uri ? `<div class="code mt" data-copy="${esc(p.redirect_uri)}">${esc(p.redirect_uri)}</div>` : ''}</div></div>`).join('')}</div></div>
+    <div class="card mb"><b>صفحات مطلوبة للمنصات</b><div class="sub mt">Privacy: <span class="code" style="display:inline-block;padding:2px 6px">${esc(s.base_url)}/privacy</span></div>
+      <div class="sub mt">Terms: <span class="code" style="display:inline-block;padding:2px 6px">${esc(s.base_url)}/terms</span></div></div>
+    <button class="btn block danger" id="lo">تسجيل خروج</button>`;
+  const copy = t => navigator.clipboard.writeText(t).then(() => toast('انسخ ✓'));
+  $('#mc').onclick = () => copy($('#mu').textContent);
+  $('#mr').onclick = async () => { if (!(await confirmSheet('تغيير رابط Claude؟', 'الرابط القديم رح يوقف، ولازم تحدثه في Claude.', 'تغيير', false))) return; const r = await api('/settings/mcp-rotate', { method: 'POST' }); $('#mu').textContent = r.mcp_url; toast('تغيّر ✓'); };
+  app.querySelectorAll('[data-copy]').forEach(e => e.onclick = () => copy(e.dataset.copy));
+  $('#lo').onclick = async () => { await api('/logout', { method: 'POST' }); go('#/login'); };
+}
+
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
+route();
+</script>
+</body>
+</html>
