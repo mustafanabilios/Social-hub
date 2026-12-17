@@ -52,7 +52,7 @@ export async function oauthStart(env: Env, platform: string, projectId: string, 
     case 'threads': return `https://threads.net/oauth/authorize?${form({ client_id: S(env, 'THREADS_APP_ID'), redirect_uri: ru, response_type: 'code', state, scope: 'threads_basic,threads_content_publish,threads_manage_insights' })}`;
     case 'x': return `https://x.com/i/oauth2/authorize?${form({ response_type: 'code', client_id: S(env, 'X_CLIENT_ID'), redirect_uri: ru, state, scope: 'tweet.read tweet.write users.read media.write offline.access', code_challenge: await challenge(verifier), code_challenge_method: 'S256' })}`;
     case 'youtube': return `https://accounts.google.com/o/oauth2/v2/auth?${form({ client_id: S(env, 'GOOGLE_CLIENT_ID'), redirect_uri: ru, response_type: 'code', state, access_type: 'offline', prompt: 'consent', scope: 'https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly' })}`;
-    case 'tiktok': return `https://www.tiktok.com/v2/auth/authorize/?${form({ client_key: S(env, 'TIKTOK_CLIENT_KEY'), redirect_uri: ru, response_type: 'code', state, scope: 'user.info.basic,user.info.stats,video.upload,video.publish' })}`;
+    case 'tiktok': return `https://www.tiktok.com/v2/auth/authorize/?${form({ client_key: S(env, 'TIKTOK_CLIENT_KEY'), redirect_uri: ru, response_type: 'code', state, scope: 'user.info.basic,user.info.profile,user.info.stats,video.upload,video.publish' })}`;
   }
   throw new HttpError(400, 'منصة غير مدعومة');
 }
@@ -70,7 +70,7 @@ export async function oauthCallback(env: Env, platform: string, url: URL, base: 
 
   if (platform === 'instagram') {
     const short = await api('https://api.instagram.com/oauth/access_token', { method: 'POST', body: form({ client_id: S(env, 'INSTAGRAM_APP_ID'), client_secret: S(env, 'INSTAGRAM_APP_SECRET'), grant_type: 'authorization_code', redirect_uri: ru, code }) });
-    const long = await api(`https://graph.instagram.com/access_token?${form({ grant_type: 'ig_exchange_token', client_secret: S(env, 'INSTAGRAM_APP_SECRET'), access_token: short.access_token })}`);
+    const long = await api(`https://graph.instagram.com/access_token?${form({ grant_type: 'ig_exchange_token', client_secret: S(env, 'INSTAGRAM_APP_SECRET'), access_token: short.access_token ?? short.data?.[0]?.access_token })}`);
     const me = await api(`${IG}/me?${form({ fields: 'user_id,username,name,profile_picture_url', access_token: long.access_token })}`);
     await upsertChannel(env, { project_id, platform, account_id: String(me.user_id || me.id), username: '@' + me.username, display_name: me.name || me.username, avatar: me.profile_picture_url || null, access_token: long.access_token, expires_at: now() + (long.expires_in || 5184000) });
   } else if (platform === 'threads') {
